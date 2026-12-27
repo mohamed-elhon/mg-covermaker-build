@@ -59,6 +59,16 @@ jobs:
             rm -f test/widget_test.dart
           fi
 
+      - name: Download library assets
+        working-directory: src/app
+        run: |
+          curl -fsSL --retry 3 --max-time 240 -o /tmp/library-assets.zip "https://github.com/mohamed-elhon/mg-covermaker-build/releases/download/library-v1.1.0/library-assets.zip"
+          rm -rf assets/library
+          unzip -q -o /tmp/library-assets.zip -d .
+          test -d assets/library/calligraphy
+          test -d assets/library/icons
+          ls assets/library
+
       - name: Fetch fonts
         working-directory: src/app
         run: bash tool/fetch_fonts.sh
@@ -68,6 +78,7 @@ jobs:
         run: |
           python3 -m pip install --quiet pillow
           python3 tool/make_assets.py
+          python3 tool/make_library_extra.py
 
       - name: Flutter pub get
         working-directory: src/app
@@ -85,10 +96,10 @@ jobs:
         id: ver
         run: |
           VERSION='${{ github.event.inputs.version }}'
-          if [ -z '$VERSION' ] && [ '${GITHUB_REF_TYPE}' = 'tag' ]; then
-            VERSION='${GITHUB_REF_NAME#v}'
+          if [ -z "$VERSION" ] && [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
           fi
-          if [ -z '$VERSION' ]; then
+          if [ -z "$VERSION" ]; then
             VERSION=$(grep '^version:' src/app/pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
           fi
           echo version=$VERSION >> $GITHUB_OUTPUT
