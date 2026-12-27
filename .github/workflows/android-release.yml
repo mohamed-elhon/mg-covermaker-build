@@ -72,7 +72,7 @@ jobs:
       - name: Download extracted sheet elements
         working-directory: src/app
         run: |
-          curl -fsSL --retry 3 --max-time 240 -o /tmp/library-sheets.zip "https://github.com/mohamed-elhon/mg-covermaker-build/releases/download/library-v1.1.0/covermaker-sheets-v1.2.1.zip"
+          curl -fsSL --retry 3 --max-time 240 -o /tmp/library-sheets.zip "https://github.com/mohamed-elhon/mg-covermaker-build/releases/download/library-v1.1.0/covermaker-sheets-v1.2.1b.zip"
           unzip -q -o /tmp/library-sheets.zip -d .
           test -f assets/library_sheets.json
           test -d assets/library/sheets
