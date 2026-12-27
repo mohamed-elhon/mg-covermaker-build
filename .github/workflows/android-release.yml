@@ -22,6 +22,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check source token
+        run: |
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer ${{ secrets.SRC_TOKEN }}' https://api.github.com/repos/mohamed-elhon/mg-covermaker)
+          echo "SRC_TOKEN can read the private repo: HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            echo "::error::SRC_TOKEN cannot read mohamed-elhon/mg-covermaker (HTTP $CODE). Use a fine-grained token with this repository selected and Contents: Read-only, saved as repository secret SRC_TOKEN in mg-covermaker-build."
+            exit 1
+          fi
+
       - name: Checkout private source
         uses: actions/checkout@v4
         with:
