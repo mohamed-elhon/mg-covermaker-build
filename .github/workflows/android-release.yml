@@ -69,6 +69,15 @@ jobs:
           test -d assets/library/icons
           ls assets/library
 
+      - name: Download extracted sheet elements
+        working-directory: src/app
+        run: |
+          curl -fsSL --retry 3 --max-time 240 -o /tmp/library-sheets.zip "https://github.com/mohamed-elhon/mg-covermaker-build/releases/download/library-v1.1.0/covermaker-sheets-v1.2.1.zip"
+          unzip -q -o /tmp/library-sheets.zip -d .
+          test -f assets/library_sheets.json
+          test -d assets/library/sheets
+          ls assets/library/sheets | wc -l
+
       - name: Fetch fonts
         working-directory: src/app
         run: bash tool/fetch_fonts.sh
